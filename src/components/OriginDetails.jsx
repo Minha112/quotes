@@ -1,0 +1,69 @@
+import React, { useState } from 'react';
+
+const OriginDetails = ({ currentStep }) => {
+    const [originCountry, setOriginCountry] = useState('AE');
+    const [originCity, setOriginCity] = useState('');
+    const [originPostal, setOriginPostal] = useState('');
+
+    if (currentStep !== 2) return null;
+
+    return (
+        <section className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-100 flex items-center gap-3 bg-slate-50/50">
+                <svg className="w-5 h-5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <h2 className="text-lg font-bold text-slate-800">Origin Details</h2>
+            </div>
+            <div className="p-6 space-y-4">
+                <div>
+                    <label className="block text-xs font-bold text-slate-500 mb-1.5">Country *</label>
+                    <div className="relative group">
+                        <select 
+                            name="origin_country"
+                            value={originCountry}
+                            onChange={(e) => setOriginCountry(e.target.value)}
+                            className="block w-full rounded-xl border-slate-200 bg-white py-3 pl-4 pr-10 appearance-none focus:ring-4 focus:ring-blue-100 focus:border-blue-700 transition-all"
+                        >
+                            <option value="AE">AE-United Arab Emirates</option>
+                            <option value="US">US-United States</option>
+                            <option value="UK">UK-United Kingdom</option>
+                        </select>
+                        <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-hover:text-blue-700 transition-colors">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-xs font-bold text-slate-500 mb-1.5">City *</label>
+                        <input 
+                            type="text" 
+                            name="origin_city"
+                            value={originCity}
+                            onChange={(e) => setOriginCity(e.target.value)}
+                            placeholder="Dubai" 
+                            className="block w-full rounded-xl border-slate-200 bg-white py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-700 transition-all" 
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-xs font-bold text-slate-500 mb-1.5">Postal Code *</label>
+                        <input 
+                            type="text" 
+                            name="origin_postal"
+                            value={originPostal}
+                            onChange={(e) => setOriginPostal(e.target.value)}
+                            placeholder="00000" 
+                            className="block w-full rounded-xl border-slate-200 bg-white py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-700 transition-all" 
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default OriginDetails;
